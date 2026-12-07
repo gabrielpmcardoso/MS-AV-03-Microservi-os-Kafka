@@ -1,0 +1,53 @@
+@ticket = http://localhost:8081
+@tecnico = http://localhost:8082
+@financeiro = http://localhost:8083
+@idTecnico = 1
+@idFinanceiro = 2
+
+### Abrir técnico (copie o ID retornado para idTecnico)
+POST {{ticket}}/api/chamados
+Content-Type: application/json
+
+{"nomeCliente":"Gabriel","email":"gabriel@example.com","telefone":"11999999999","categoria":"TECNICO","descricao":"Internet lenta"}
+
+### Abrir financeiro (copie o ID retornado para idFinanceiro)
+POST {{ticket}}/api/chamados
+Content-Type: application/json
+
+{"nomeCliente":"Maria","email":"maria@example.com","telefone":"11988888888","categoria":"FINANCEIRO","descricao":"Pagamento não reconhecido"}
+
+### Listar chamados
+GET {{ticket}}/api/chamados
+
+### Consultar chamado
+GET {{ticket}}/api/chamados/{{idTecnico}}
+
+### Consultar histórico
+GET {{ticket}}/api/chamados/{{idTecnico}}/historico
+
+### Consultar técnico
+GET {{tecnico}}/api/chamados/tecnico/{{idTecnico}}
+
+### Listar técnicos
+GET {{tecnico}}/api/chamados/tecnico
+
+### Atualizar técnico
+PUT {{tecnico}}/api/chamados/tecnico/{{idTecnico}}
+Content-Type: application/json
+
+{"tipoConexao":"FIBRA","velocidadeContratada":500,"velocidadeInformada":40,"possuiSinal":true,"enderecoInstalacao":"Rua A, 100","necessitaVisita":true}
+
+### Consultar financeiro
+GET {{financeiro}}/api/chamados/financeiro/{{idFinanceiro}}
+
+### Listar financeiros
+GET {{financeiro}}/api/chamados/financeiro
+
+### Atualizar financeiro
+PUT {{financeiro}}/api/chamados/financeiro/{{idFinanceiro}}
+Content-Type: application/json
+
+{"numeroFatura":"FAT-001","valorFatura":129.90,"dataVencimento":"2026-12-10","dataPagamento":"2026-12-07","formaPagamento":"PIX"}
+
+### Configuração centralizada
+GET http://localhost:8888/ticket-service/default
